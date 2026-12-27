@@ -18,22 +18,22 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const count = useCart((s) => cartCount(s.items));
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-[#eadde3] bg-[#fffafb]/95 backdrop-blur-md">
       {settings.announcement ? (
-        <p className="bg-fg px-4 py-2 text-center text-xs tracking-wide text-primary-fg">
+        <p className="bg-[#3a1025] px-4 py-2 text-center text-[11px] tracking-wide text-primary-fg">
           {settings.announcement}
         </p>
       ) : null}
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-3 px-4 md:px-8">
         <Link to="/" aria-label="Puffs Accessories">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-7 text-sm md:flex">
+        <nav className="hidden items-center gap-8 text-[13px] font-semibold md:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className={cn("text-muted transition-opacity hover:text-fg", pathname === item.to && "text-fg")}
+              className={cn("text-muted transition-colors hover:text-primary", pathname === item.to && "text-[#3a1025]")}
             >
               {item.label}
             </Link>
@@ -42,7 +42,7 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
         <div className="flex items-center gap-1">
           <Link
             to="/cart"
-            className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-surface"
+            className="relative inline-flex size-11 items-center justify-center rounded-full border border-transparent hover:border-[#eadde3] hover:bg-[#fff3f7]"
             aria-label="السلة"
           >
             <ShoppingBag className="size-5" />
@@ -54,7 +54,7 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
           </Link>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-surface md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-[#fff3f7] md:hidden"
             onClick={() => setOpen(true)}
             aria-label="القائمة"
           >

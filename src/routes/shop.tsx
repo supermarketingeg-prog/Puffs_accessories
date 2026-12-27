@@ -24,9 +24,10 @@ function Shop() {
 
   return (
     <PublicShell settings={settings}>
-      <div className="mx-auto max-w-6xl px-4 py-12">
-        <p className="wordmark text-[11px] text-muted">Shop</p>
-        <h1 className="mt-2 font-display text-5xl">{active ? active.name_ar : "كل القطع"}</h1>
+      <div className="min-h-[72svh] bg-[#fcf8f5] px-4 py-12 md:px-8 md:py-20"><div className="mx-auto max-w-7xl">
+        <p className="wordmark text-[10px] text-primary">Puffs shop</p>
+        <h1 className="mt-3 font-display text-5xl tracking-[-.06em] md:text-7xl">{active ? active.name_ar : "كل القطع"}</h1>
+        <p className="mt-4 max-w-md text-sm leading-7 text-muted">اختاري قطعك المفضلة، أضيفيها للسلة، وأكملي طلبك بسهولة عبر واتساب.</p>
         <div className="mt-8 flex gap-2 overflow-x-auto pb-2">
           <FilterChip active={!cat} onClick={() => navigate({ search: {} })}>
             الكل
@@ -44,13 +45,13 @@ function Shop() {
         {list.length === 0 ? (
           <p className="mt-16 text-muted">مفيش قطع في القسم ده دلوقتي.</p>
         ) : (
-          <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
             {list.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
         )}
-      </div>
+      </div></div>
     </PublicShell>
   );
 }

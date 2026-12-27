@@ -14,9 +14,9 @@ function Contact() {
   const { settings } = Route.useLoaderData();
   return (
     <PublicShell settings={settings}>
-      <div className="mx-auto max-w-6xl px-4 py-12">
-        <p className="wordmark text-[11px] text-muted">Visit</p>
-        <h1 className="mt-2 font-display text-5xl">تواصلي معانا</h1>
+      <div className="bg-[#fcf8f5] px-4 py-12 md:px-8 md:py-20"><div className="mx-auto max-w-7xl">
+        <p className="wordmark text-[10px] text-primary">Visit Puffs</p>
+        <h1 className="mt-3 font-display text-5xl tracking-[-.06em] md:text-7xl">تواصلي معانا</h1>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           <InfoCard icon={Phone} title="موبايل / واتساب" body={settings.phone} href={`tel:${settings.phone}`} />
           <InfoCard icon={MapPin} title="العنوان" body={settings.address} />
@@ -40,9 +40,9 @@ function Contact() {
         <img
           src="/images/hero.jpg"
           alt=""
-          className="mt-12 h-72 w-full rounded-[var(--radius-xl)] object-cover md:h-[420px]"
+          className="mt-12 h-72 w-full object-cover md:h-[420px]"
         />
-      </div>
+      </div></div>
     </PublicShell>
   );
 }
@@ -65,7 +65,7 @@ function InfoCard({
       <p className="mt-1 text-lg">{body}</p>
     </>
   );
-  const cls = "rounded-[var(--radius-lg)] bg-bg-elevated p-6 ring-1 ring-border";
+  const cls = "border border-[#ead7df] bg-white p-6 transition hover:-translate-y-1 hover:shadow-[0_20px_45px_-28px_rgba(81,0,34,.35)]";
   return href ? (
     <a className={cls} href={href}>
       {inner}

@@ -74,8 +74,8 @@ function CartPage() {
 
   return (
     <PublicShell settings={settings} showWhatsapp={false}>
-      <div className="mx-auto max-w-6xl px-4 py-12">
-        <h1 className="font-display text-5xl">السلة</h1>
+      <div className="min-h-[70svh] bg-[#fcf8f5] px-4 py-12 md:px-8 md:py-20"><div className="mx-auto max-w-7xl">
+        <p className="wordmark text-[10px] text-primary">Your edit</p><h1 className="mt-3 font-display text-5xl tracking-[-.06em] md:text-7xl">السلة</h1>
         {items.length === 0 ? (
           <div className="mt-12 space-y-4">
             <p className="text-muted">السلة فاضية.</p>
@@ -112,7 +112,7 @@ function CartPage() {
                 </li>
               ))}
             </ul>
-            <aside className="h-fit rounded-[var(--radius-xl)] bg-bg-elevated p-6 ring-1 ring-border">
+            <aside className="h-fit border border-[#ead7df] bg-white p-6 shadow-[0_22px_60px_-42px_rgba(81,0,34,.45)]">
               <p className="flex items-center justify-between text-lg">
                 الإجمالي
                 <span className="tabular-nums text-primary">{formatPrice(total)}</span>
@@ -153,7 +153,7 @@ function CartPage() {
             </aside>
           </div>
         )}
-      </div>
+      </div></div>
     </PublicShell>
   );
 }
