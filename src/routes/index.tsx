@@ -1,105 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowDown, ArrowLeft, MapPin, ShoppingBag } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { PublicShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { getStorefront } from "@/lib/api";
-
-export const Route = createFileRoute("/")({
-  loader: () => getStorefront(),
-  component: Home,
-});
-
-function Home() {
-  const data = Route.useLoaderData();
-  const { settings, banners, categories, products } = data;
-  const hero = banners[0];
-  const featured = products.filter((p) => p.featured).slice(0, 8);
-  const rest = featured.length ? featured : products.slice(0, 8);
-
-  return (
-    <PublicShell settings={settings}>
-      <section className="relative min-h-[88svh] overflow-hidden">
-        <img
-          src={hero?.image_url || settings.hero_image}
-          alt=""
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(28_22_17/0.18),rgb(28_22_17/0.62))]" />
-        <div className="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28">
-          <p className="wordmark mb-4 text-xs text-primary-fg/80">Accessories</p>
-          <h1 className="font-display text-[clamp(3.4rem,12vw,8rem)] leading-[0.9] text-primary-fg">
-            {hero?.title || settings.hero_title}
-          </h1>
-          <p className="mt-5 max-w-md text-lg text-primary-fg/90">
-            {hero?.subtitle || settings.hero_subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/shop">
-              <Button size="lg">تسوقي الآن</Button>
-            </Link>
-            <Link to="/about">
-              <Button size="lg" variant="outline" className="border-primary-fg/30 bg-transparent text-primary-fg hover:bg-primary-fg/10">
-                قصتنا
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-20">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div>
-            <p className="wordmark text-[11px] text-muted">Collections</p>
-            <h2 className="mt-2 font-display text-4xl">اختاري قطعتك</h2>
-          </div>
-          <Link to="/shop" className="hidden items-center gap-1 text-sm text-muted hover:text-fg md:inline-flex">
-            كل القطع
-            <ArrowLeft className="size-4" />
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
-          {categories.map((c) => (
-            <Link
-              key={c.id}
-              to="/shop"
-              search={{ cat: c.slug }}
-              className="group relative overflow-hidden rounded-[var(--radius-lg)]"
-            >
-              <img
-                src={c.image_url}
-                alt={c.name_ar}
-                className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgb(28_22_17/0.7))] px-4 pb-4 pt-16 text-primary-fg">
-                {c.name_ar}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pb-8">
-        <div className="mb-8">
-          <p className="wordmark text-[11px] text-muted">Featured</p>
-          <h2 className="mt-2 font-display text-4xl">مختارات هذا الأسبوع</h2>
-        </div>
-        <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-          {rest.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto my-16 max-w-6xl overflow-hidden rounded-[var(--radius-xl)] bg-fg px-6 py-16 text-primary-fg md:px-16">
-        <p className="font-display text-3xl italic leading-snug md:text-5xl">
-          “Because it’s the accessories that make or break the look.”
-        </p>
-        <p className="mt-6 max-w-xl text-sm text-primary-fg/70">{settings.about_ar}</p>
-        <Link to="/about" className="mt-8 inline-block text-sm underline underline-offset-4">
-          اعرفي أكتر
-        </Link>
-      </section>
-    </PublicShell>
-  );
-}
+export const Route=createFileRoute("/")({loader:()=>getStorefront(),component:Home});
+function Home(){const{settings,banners,categories,products}=Route.useLoaderData();const hero=banners[0];const featured=products.filter(p=>p.featured).slice(0,8);const rest=featured.length?featured:products.slice(0,8);return <PublicShell settings={settings}>
+<section className="relative isolate min-h-[100svh] overflow-hidden bg-[#10030b] text-white"><img src={hero?.image_url||settings.hero_image} alt="" className="absolute inset-0 size-full object-cover opacity-35 mix-blend-screen"/><div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(234,39,117,.7),rgba(45,0,21,.85)_34%,#090208_75%)]"/><p className="absolute left-5 top-32 z-10 text-[10px] font-bold tracking-[.32em] text-pink-100 md:left-[7vw]">WOMEN ACCESSORIES · SUEZ</p><p className="pointer-events-none absolute inset-x-0 top-[12vh] text-center font-display text-[clamp(7rem,22vw,20rem)] font-black leading-none tracking-[-.08em] text-transparent [-webkit-text-stroke:1px_rgba(255,136,184,.16)]">PUFFS</p><div className="absolute left-1/2 top-[45%] grid size-[min(78vw,42rem)] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-[radial-gradient(circle_at_32%_25%,rgba(255,176,213,.8),transparent_19%),linear-gradient(145deg,#ec347f,#6b0029)] shadow-[0_0_100px_rgba(250,31,121,.45),0_35px_80px_rgba(0,0,0,.6)]"><span className="text-[clamp(8rem,19vw,16rem)] drop-shadow-[0_20px_15px_rgba(82,0,39,.75)]">🎀</span><i className="absolute bottom-[17%] text-center font-display text-sm leading-relaxed text-white/85">your beauty<br/>is in the details</i></div><p className="absolute right-5 top-[25%] [writing-mode:vertical-rl] text-[9px] tracking-[.28em] text-white/85 md:right-[5vw]">MADE FOR YOUR EVERYDAY ELEGANCE</p><div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-end px-5 pb-12 text-center md:pb-16"><h1 className="font-display text-[clamp(2.4rem,5vw,5rem)] leading-none">{hero?.title||settings.hero_title}</h1><p className="mt-4 max-w-md text-sm text-pink-100/90 md:text-base">{hero?.subtitle||settings.hero_subtitle}</p><Link to="/shop" className="mt-7"><Button size="lg" className="rounded-full px-7">تسوقي الآن <ShoppingBag className="size-4"/></Button></Link><ArrowDown className="mt-7 size-5 animate-bounce text-white/70"/></div></section>
+<section className="relative overflow-hidden bg-[#f9edf2] px-4 py-20 text-[#210817] md:py-32"><div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[.7fr_1.1fr_1fr]"><div className="hidden space-y-5 md:block">{categories.slice(0,6).map(c=><Link key={c.id} to="/shop" search={{cat:c.slug}} className="flex items-center gap-3 text-sm transition hover:text-primary"><span>{c.name_ar}</span><i className="h-px w-12 bg-[#210817]/40"/></Link>)}</div><div className="relative mx-auto grid aspect-square w-full max-w-md place-items-center rounded-[48%_48%_42%_42%] border-[13px] border-white/70 bg-[radial-gradient(circle_at_34%_22%,#ffb6d3,#ef3c88_44%,#8e0a43)] shadow-[0_35px_70px_rgba(108,16,64,.28)]"><span className="text-[clamp(7rem,17vw,13rem)]">🎀</span><strong className="absolute bottom-[26%] font-display text-[clamp(2.5rem,5vw,5rem)] font-black tracking-[-.09em] text-white">PUFFS</strong></div><div><p className="wordmark text-[10px] text-primary">Curated pieces</p><h2 className="mt-4 font-display text-[clamp(4rem,9vw,8rem)] font-black leading-[.78] tracking-[-.08em]">لـمــسة<br/>وردية<br/><em className="not-italic text-primary">تشبهك</em></h2><Link to="/shop" className="mt-9 inline-flex rounded-full border border-[#510022] px-6 py-3 text-xs font-bold text-[#510022] transition hover:bg-[#510022] hover:text-white">شاهدي التشكيلة</Link></div></div></section>
+<section className="bg-[#10030b] px-4 py-20 text-white md:py-28"><div className="mx-auto max-w-6xl"><div className="text-center"><p className="wordmark text-[10px] text-pink-300">New arrivals</p><h2 className="mt-3 font-display text-4xl md:text-6xl">اختاري القطعة الأقرب لك</h2></div><div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">{rest.slice(0,4).map(p=><div key={p.id} className="overflow-hidden rounded-[22px] border border-white/15 bg-white/5 transition duration-300 hover:-translate-y-2"><ProductCard product={p}/></div>)}</div><Link to="/shop" className="mx-auto mt-10 flex w-fit items-center gap-2 text-sm text-pink-100 hover:text-white">كل القطع <ArrowLeft className="size-4"/></Link></div></section>
+<section className="grid overflow-hidden bg-[#fff7f7] text-[#210817] md:grid-cols-[1.15fr_.85fr]"><div className="min-h-[45svh] bg-[radial-gradient(circle_at_55%_42%,#ffa8cc,transparent_28%),linear-gradient(155deg,#ef5b99,#9b1049)] p-10 text-center text-white md:min-h-[70svh]"><div className="flex h-full flex-col items-center justify-center"><span className="text-[clamp(8rem,20vw,18rem)] drop-shadow-[0_20px_20px_rgba(109,2,59,.4)]">🎀</span><p className="font-display text-[clamp(4rem,10vw,9rem)] font-black leading-none tracking-[-.09em]">PUFFS</p></div></div><div className="flex items-center px-7 py-16 md:px-[10%]"><div><p className="wordmark text-[10px] text-primary">From Suez, with love</p><h2 className="mt-4 font-display text-6xl font-bold tracking-[-.08em] text-[#510022] md:text-8xl">PUFFS</h2><h3 className="mt-3 font-display text-3xl font-bold md:text-4xl">تفاصيل صغيرة. أثر كبير.</h3><div className="my-7 h-px w-2/3 bg-[#4a2234]"/><p className="max-w-md text-sm leading-8 text-[#6d5260]">{settings.about_ar}</p><Link to="/shop" className="mt-7 inline-block rounded-full bg-[#510022] px-6 py-3 text-xs font-bold text-white">تسوقي الآن</Link><p className="mt-6 flex items-center gap-2 text-xs text-[#78465c]"><MapPin className="size-4"/>شارع الكيال، السويس · شحن لكل المحافظات</p></div></div></section>
+</PublicShell>}
