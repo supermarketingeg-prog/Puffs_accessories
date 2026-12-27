@@ -87,3 +87,21 @@
   height: 1px;
   background: color-mix(in oklab, var(--color-fg) 12%, transparent);
 }
+
+.puffs-dark-card article a:first-child {
+  background: rgb(255 255 255 / 0.08);
+}
+.puffs-dark-card article > div:last-child a {
+  color: white;
+}
+.puffs-dark-card article > div:last-child > div span:first-child {
+  color: #f6a1c2;
+}
+.puffs-dark-card article button {
+  border-color: rgb(255 255 255 / 0.32);
+  color: white;
+}
+.puffs-dark-card article button:hover {
+  background: white;
+  color: #3b1024;
+}

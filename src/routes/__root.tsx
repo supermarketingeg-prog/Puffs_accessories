@@ -13,8 +13,9 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
-      { name: "description", content: "إكسسوارات حريمي في السويس — لؤلؤ وذهب يكمّلوا اللوك." },
+      { title: "Puffs Accessories | إكسسوارات حريمي في السويس" },
+      { name: "description", content: "Puffs Accessories — إكسسوارات حريمي في السويس: أقراط، سلاسل، أساور، خواتم وأطقم هدايا مع شحن لكل محافظات مصر." },
+      { name: "robots", content: "index,follow" },
       { name: "theme-color", content: "#fdfafc" },
     ],
     links: [
@@ -26,7 +27,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),

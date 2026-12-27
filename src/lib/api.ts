@@ -200,9 +200,9 @@ export const getProductBySlug = createServerFn({ method: "GET" })
 
 const orderItemSchema = z.object({
   productId: z.number(),
-  slug: z.string(),
-  name: z.string(),
-  price: z.number(),
+  slug: z.string().max(80),
+  name: z.string().max(120),
+  price: z.number().nonnegative(),
   qty: z.number().int().positive(),
 });
 
@@ -213,14 +213,29 @@ export const placeOrder = createServerFn({ method: "POST" })
       phone: z.string().trim().min(8).max(20),
       address: z.string().trim().max(240),
       notes: z.string().trim().max(400),
-      items: z.array(orderItemSchema).min(1),
+      items: z.array(orderItemSchema).min(1).max(30),
     }),
   )
   .handler(async ({ data }) => {
-    const total = data.items.reduce((n, i) => n + i.price * i.qty, 0);
-    const items_json = JSON.stringify(data.items);
     const { url, key } = await getSupabaseConfig();
-    const response = await supabaseFetch(`${url}/rest/v1/orders`, {
+    // Prices and availability are always read on the server. Cart data lives
+    // in the browser and must never be trusted for an order total.
+    const ids = [...new Set(data.items.map((item) => item.productId))];
+    const response = await supabaseFetch(
+      `${url}/rest/v1/products?id=in.(${ids.join(",")})&select=id,slug,name_ar,price,in_stock`,
+      { headers: supabaseHeaders(key) },
+    );
+    await assertSupabaseResponse(response, "مراجعة المنتجات");
+    const catalog = (await response.json()) as Pick<Product, "id" | "slug" | "name_ar" | "price" | "in_stock">[];
+    const byId = new Map(catalog.map((product) => [product.id, product]));
+    const verified = data.items.map((item) => {
+      const product = byId.get(item.productId);
+      if (!product || !product.in_stock) throw new Error("أحد المنتجات لم يعد متاحاً. حدّثي السلة ثم حاولي مرة أخرى.");
+      return { productId: product.id, slug: product.slug, name: product.name_ar, price: product.price, qty: item.qty };
+    });
+    const total = verified.reduce((n, item) => n + item.price * item.qty, 0);
+    const items_json = JSON.stringify(verified);
+    const orderResponse = await supabaseFetch(`${url}/rest/v1/orders`, {
       method: "POST",
       headers: supabaseHeaders(key, {
         "Content-Type": "application/json",
@@ -236,8 +251,8 @@ export const placeOrder = createServerFn({ method: "POST" })
         status: "new",
       }),
     });
-    await assertSupabaseResponse(response, "حفظ الطلب");
-    const [order] = (await response.json()) as Order[];
+    await assertSupabaseResponse(orderResponse, "حفظ الطلب");
+    const [order] = (await orderResponse.json()) as Order[];
     return { id: order?.id ?? 0, total };
   });
 
