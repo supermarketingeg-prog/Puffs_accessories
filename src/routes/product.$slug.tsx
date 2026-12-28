@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Minus, Plus, ShieldCheck, Truck } from "lucide-react";
+import { useState } from "react";
 import { ProductCard } from "@/components/product-card";
 import { PublicShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,7 @@ function ProductPage() {
   const { store, product } = Route.useLoaderData();
   const add = useCart((s) => s.add);
   const { settings, products } = store;
+  const [qty, setQty] = useState(1);
   if (!product) {
     return (
       <PublicShell settings={settings}>
@@ -40,8 +43,9 @@ function ProductPage() {
   return (
     <PublicShell settings={settings}>
       <div className="bg-[#fcf8f5]"><div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-2 md:px-8 md:py-20">
-        <div className="overflow-hidden bg-surface">
+        <div className="relative overflow-hidden bg-surface">
           <img src={product.image_url} alt={product.name_ar} className="aspect-square w-full object-cover" />
+          {product.compare_at && product.compare_at > product.price ? <span className="absolute right-4 top-4 bg-[#3d1026] px-3 py-1.5 text-xs font-bold text-white">عرض خاص</span> : null}
         </div>
         <div className="flex flex-col justify-center">
           <p className="wordmark text-[10px] text-primary">Puffs select</p>
@@ -54,13 +58,14 @@ function ProductPage() {
             ) : null}
           </div>
           <p className="mt-6 max-w-md leading-relaxed text-muted">{product.description_ar}</p>
+          <div className="mt-7 flex items-center gap-4"><span className="text-sm font-bold">الكمية</span><div className="flex items-center border border-[#e5cfd9] bg-white"><button type="button" className="grid size-10 place-items-center" onClick={() => setQty((value) => Math.max(1, value - 1))} aria-label="تقليل الكمية"><Minus className="size-4" /></button><span className="grid size-10 place-items-center tabular-nums">{qty}</span><button type="button" className="grid size-10 place-items-center" onClick={() => setQty((value) => Math.min(10, value + 1))} aria-label="زيادة الكمية"><Plus className="size-4" /></button></div></div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button className="rounded-full"
               size="lg"
               disabled={!product.in_stock}
               onClick={() => {
-                add(product);
-                toast.success("اتضافت للسلة");
+                add(product, qty);
+                toast.success(`اتضاف ${qty > 1 ? `${qty} قطع` : "للسلة"}`);
               }}
             >
               أضيفي للسلة
@@ -71,6 +76,7 @@ function ProductPage() {
               </Button>
             </a>
           </div>
+          <div className="mt-8 grid max-w-md grid-cols-2 gap-3 border-t border-[#eadde3] pt-5 text-xs text-[#715666]"><span className="flex items-center gap-2"><Truck className="size-4 text-primary" />شحن لكل مصر</span><span className="flex items-center gap-2"><ShieldCheck className="size-4 text-primary" />تأكيد عبر واتساب</span></div>
         </div>
       </div></div>
       {related.length ? (

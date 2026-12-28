@@ -38,6 +38,9 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
               {item.label}
             </Link>
           ))}
+          <a href="/#categories" className="text-muted transition-colors hover:text-primary">الأقسام</a>
+          <a href="/#new" className="text-muted transition-colors hover:text-primary">وصل حديثاً</a>
+          <a href="/#best-sellers" className="text-muted transition-colors hover:text-primary">الأكثر مبيعاً</a>
         </nav>
         <div className="flex items-center gap-1">
           <Link to="/shop" className="inline-flex size-11 items-center justify-center rounded-full border border-transparent hover:border-[#eadde3] hover:bg-[#fff3f7]" aria-label="بحث في المنتجات"><Search className="size-[18px]"/></Link>
@@ -85,7 +88,9 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
                 {item.label}
               </Link>
             ))}
-            <Link to="/shop" className="rounded-[var(--radius-md)] px-3 py-3 text-base hover:bg-surface" onClick={() => setOpen(false)}>وصل حديثاً</Link>
+            <a href="/#categories" className="rounded-[var(--radius-md)] px-3 py-3 text-base hover:bg-surface" onClick={() => setOpen(false)}>الأقسام</a>
+            <a href="/#new" className="rounded-[var(--radius-md)] px-3 py-3 text-base hover:bg-surface" onClick={() => setOpen(false)}>وصل حديثاً</a>
+            <a href="/#best-sellers" className="rounded-[var(--radius-md)] px-3 py-3 text-base hover:bg-surface" onClick={() => setOpen(false)}>الأكثر مبيعاً</a>
           </div>
         </div>
       ) : null}
