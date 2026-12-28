@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Instagram, Menu, ShoppingBag, X } from "lucide-react";
+import { Instagram, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Logo } from "@/components/logo";
 import { cartCount, useCart } from "@/lib/cart";
@@ -28,7 +28,7 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
         <Link to="/" aria-label="Puffs Accessories">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-8 text-[13px] font-semibold md:flex">
+        <nav className="hidden items-center gap-7 text-[13px] font-semibold lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
@@ -40,6 +40,7 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
           ))}
         </nav>
         <div className="flex items-center gap-1">
+          <Link to="/shop" className="inline-flex size-11 items-center justify-center rounded-full border border-transparent hover:border-[#eadde3] hover:bg-[#fff3f7]" aria-label="بحث في المنتجات"><Search className="size-[18px]"/></Link>
           <Link
             to="/cart"
             className="relative inline-flex size-11 items-center justify-center rounded-full border border-transparent hover:border-[#eadde3] hover:bg-[#fff3f7]"
@@ -84,6 +85,7 @@ export function SiteHeader({ settings }: { settings: SettingsMap }) {
                 {item.label}
               </Link>
             ))}
+            <Link to="/shop" className="rounded-[var(--radius-md)] px-3 py-3 text-base hover:bg-surface" onClick={() => setOpen(false)}>وصل حديثاً</Link>
           </div>
         </div>
       ) : null}
