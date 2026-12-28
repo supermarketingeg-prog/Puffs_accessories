@@ -12,7 +12,9 @@ function Home() {
   const hero = banners[0];
   const featured = products.filter((product) => product.featured).slice(0, 4);
   const edits = featured.length ? featured : products.slice(0, 4);
-  const newArrivals = [...products].sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,4);
+  const newArrivals = [...products]
+    .sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""))
+    .slice(0, 4);
   const promo = banners[1];
   const categoryCards = categories.slice(0, 4);
   const categoryVisuals: Record<string, string> = {
